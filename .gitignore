@@ -1,0 +1,25 @@
+# Backup of vercel/chat monorepo — not part of this repo
+vercel-chat-sdk/
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+.turbo/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Test
+coverage/
