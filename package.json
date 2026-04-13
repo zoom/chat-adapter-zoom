@@ -1,0 +1,63 @@
+{
+  "name": "chat-adapter-zoom",
+  "version": "0.1.0",
+  "description": "Zoom Team Chat adapter for the chat SDK",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "chat": ">=4.0.0"
+  },
+  "dependencies": {
+    "@chat-adapter/shared": "^4.25.0"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "^4.25.0",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "chat": "^4.25.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoom/chat-adapter-zoom.git"
+  },
+  "homepage": "https://github.com/zoom/chat-adapter-zoom#readme",
+  "bugs": {
+    "url": "https://github.com/zoom/chat-adapter-zoom/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "chat",
+    "zoom",
+    "bot",
+    "adapter",
+    "messaging",
+    "team-chat"
+  ],
+  "license": "MIT"
+}
