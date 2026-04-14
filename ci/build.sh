@@ -18,4 +18,3 @@ run() {
 
 run npm ci
 run npm run build
-run npm publish --access public
