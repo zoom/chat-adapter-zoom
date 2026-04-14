@@ -1,20 +1,38 @@
 #!/usr/bin/env bash
-set -e
 
-echo "----- Environment -------"
-echo "node: $(node -v)"
-echo "npm: $(npm -v)"
-
-run() {
-  echo ">>> $*"
-  "$@"
+npm_build() {
+  echo "npm build ..."
+  npm $1
   if [ $? -eq 0 ]; then
-    echo ">>> success: $*"
+    echo "npm build success!"
   else
-    echo ">>> failed: $*"
+    echo "npm build fail!"
     exit 1
   fi
 }
 
-run npm ci
-run npm run build
+echo "BUILDVERSION: ${BUILDVERSION}"
+WORKDIR=$(pwd)
+OUTPUT=${WORKDIR}/output
+mkdir -p $OUTPUT
+echo "WORKDIR: $WORKDIR"
+echo "OUTPUT: $OUTPUT"
+
+## Build
+echo "Building ..."
+npm_build "install"
+npm_build "run build"
+
+## Prepare artifacts
+echo "==== version.txt ===="
+cat version.txt
+STAGING=${WORKDIR}/dist
+cp version.txt $STAGING/.
+
+## Package
+echo "Packaging ..."
+pushd $STAGING
+PACKAGENAME=chat-adapter-zoom
+tar cvfz ${PACKAGENAME}-${BUILDVERSION}.tar.gz * >>/dev/null
+mv *.tar.gz $OUTPUT/.
+popd
